@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نبض الأخبار | أخبار مصر والعالم العربي</title>
+  <meta name="description" content="آخر الأخبار المصرية والعربية لحظة بلحظة">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <a href="/" class="logo">نبض الأخبار<small>مصر والعالم العربي</small></a>
+        <div class="spacer"></div>
+        <form class="search" id="searchForm">
+          <input id="q" type="search" placeholder="ابحث في الأخبار..." aria-label="بحث">
+          <button type="submit" aria-label="بحث">🔍</button>
+        </form>
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع الليلي">🌓</button>
+      </div>
+      <nav class="tabs" id="tabs"></nav>
+    </div>
+  </header>
+
+  <div class="ticker" id="ticker" hidden>
+    <b>عاجل</b>
+    <div class="track"><div class="move" id="tickerMove"></div></div>
+  </div>
+
+  <main class="wrap">
+    <div id="content"></div>
+    <button class="more" id="more" hidden>تحميل المزيد</button>
+  </main>
+
+  <footer>
+    <div class="wrap">الأخبار تُجمع تلقائيا من مصادرها الأصلية وتُنسب إليها. حقوق المحتوى محفوظة لأصحابها.</div>
+  </footer>
+
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #16181d;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --brand: #b3121f;
+  --brand-ink: #ffffff;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115;
+  --card: #1a1d24;
+  --text: #eceef2;
+  --muted: #9aa3b2;
+  --line: #2a2f39;
+  --brand: #e5333f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+/* الهيدر */
+header.top { background: var(--card); border-bottom: 3px solid var(--brand); position: sticky; top: 0; z-index: 10; }
+.bar { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.logo { font-size: 1.8rem; font-weight: 900; color: var(--brand); letter-spacing: -0.5px; }
+.logo small { display: block; font-size: .7rem; color: var(--muted); font-weight: 600; margin-top: -8px; }
+.spacer { flex: 1; }
+.search { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); }
+.search input { border: 0; background: transparent; padding: 7px 14px; color: var(--text); font: inherit; width: 200px; outline: none; }
+.search button, .icon-btn { border: 0; background: transparent; color: var(--text); cursor: pointer; padding: 0 12px; font: inherit; font-size: 1.1rem; }
+nav.tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; }
+nav.tabs button {
+  border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 700;
+  padding: 6px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+nav.tabs button.active { background: var(--brand); color: var(--brand-ink); }
+
+/* الشريط العاجل */
+.ticker { background: var(--brand); color: #fff; display: flex; align-items: center; overflow: hidden; }
+.ticker b { background: #00000033; padding: 6px 16px; white-space: nowrap; z-index: 1; }
+.ticker .track { flex: 1; overflow: hidden; white-space: nowrap; }
+.ticker .move { display: inline-block; padding-right: 100%; animation: tick 70s linear infinite; }
+.ticker .move a { margin: 0 24px; }
+.ticker .move a::before { content: "●"; margin-left: 8px; font-size: .6rem; opacity: .7; }
+@keyframes tick { to { transform: translateX(100%); } }
+.ticker:hover .move { animation-play-state: paused; }
+
+/* الشبكة */
+main { padding: 20px 0 40px; }
+.hero { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+.hero-main { position: relative; border-radius: 12px; overflow: hidden; min-height: 380px; background: #222; }
+.hero-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-main .shade { position: absolute; inset: 0; background: linear-gradient(transparent 30%, #000000dd); }
+.hero-main .txt { position: absolute; right: 0; left: 0; bottom: 0; padding: 20px; color: #fff; }
+.hero-main h2 { margin: 6px 0; font-size: 1.7rem; line-height: 1.5; }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.side .card { flex: 1; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s; }
+.card:hover { transform: translateY(-3px); }
+.card .thumb { aspect-ratio: 16/9; background: var(--line); object-fit: cover; width: 100%; display: block; }
+.card .body { padding: 12px 14px 14px; }
+.card h3 { margin: 4px 0; font-size: 1.05rem; line-height: 1.6; }
+.card p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { font-size: .78rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-main .meta { color: #ffffffcc; }
+.tag { color: var(--brand); font-weight: 800; }
+.hero-main .tag { color: #fff; background: var(--brand); padding: 0 8px; border-radius: 4px; }
+
+/* الكرة */
+.chips { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.chips button { border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-weight: 700; padding: 6px 18px; border-radius: 999px; cursor: pointer; }
+.chips button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.strip { margin: 8px 0 24px; padding: 16px; border-radius: 12px; background: linear-gradient(135deg, #0d5c2e22, transparent); border: 1px solid var(--line); }
+.strip-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 12px; font-size: 1.25rem; }
+.strip-title a { font-size: .9rem; color: var(--brand); font-weight: 700; }
+nav.tabs button[data-cat="football"] { color: var(--brand); }
+nav.tabs button[data-cat="football"].active { color: var(--brand-ink); }
+
+.more { display: block; margin: 24px auto 0; padding: 10px 32px; border: 1px solid var(--brand); color: var(--brand); background: transparent; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
+.more:hover { background: var(--brand); color: #fff; }
+.empty { text-align: center; color: var(--muted); padding: 60px 0; }
+
+/* صفحة المقال */
+article.post { background: var(--card); border: 1px solid var(--line); border-radius: 12px; max-width: 800px; margin: 20px auto; padding: 24px; }
+article.post h1 { font-size: 1.9rem; line-height: 1.6; margin: 8px 0; }
+article.post .cover { width: 100%; border-radius: 10px; margin: 12px 0; }
+.post-body { font-size: 1.12rem; line-height: 2; }
+.post-body img { max-width: 100%; height: auto; border-radius: 8px; }
+.post-body a { color: var(--brand); text-decoration: underline; }
+.source-box { margin-top: 24px; padding: 14px 16px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--line); font-size: .92rem; color: var(--muted); }
+.source-box a { color: var(--brand); font-weight: 800; }
+.back { display: inline-block; margin: 16px 0 0; color: var(--brand); font-weight: 700; }
+
+footer { border-top: 1px solid var(--line); padding: 20px 0; text-align: center; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-main { min-height: 260px; }
+  .hero-main h2 { font-size: 1.3rem; }
+  .search input { width: 110px; }
+  article.post { padding: 16px; border-radius: 0; border-inline: 0; }
+  article.post h1 { font-size: 1.5rem; }
+}

@@ -1,0 +1,30 @@
+{
+  "categories": {
+    "football": "كرة القدم",
+    "egypt": "مصر",
+    "arab": "عربي وعالمي",
+    "economy": "اقتصاد"
+  },
+  "feeds": [
+    { "name": "كووورة", "category": "football", "url": "https://feeds.feedburner.com/kooora/Wnpe" },
+    { "name": "FilGoal", "category": "football", "url": "https://www.filgoal.com/section/rss/" },
+    { "name": "الشروق - رياضة", "category": "football", "footballOnly": true, "url": "https://www.shorouknews.com/sports/rss" },
+    { "name": "الشروق - كرة محلية", "category": "football", "footballOnly": true, "url": "https://www.shorouknews.com/sports/local-sports/rss" },
+    { "name": "الشروق - كرة عالمية", "category": "football", "footballOnly": true, "url": "https://www.shorouknews.com/sports/international/rss" },
+    { "name": "مصراوي - رياضة", "category": "football", "footballOnly": true, "url": "https://www.masrawy.com/rss/feed/27/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9" },
+
+    { "name": "اليوم السابع", "category": "egypt", "url": "https://www.youm7.com/rss/SectionRss?SectionID=319" },
+    { "name": "المصري اليوم", "category": "egypt", "url": "https://www.almasryalyoum.com/rss/rssfeeds" },
+    { "name": "مصراوي", "category": "egypt", "url": "https://www.masrawy.com/rss/feed/35/%D9%85%D8%B5%D8%B1" },
+    { "name": "الشروق", "category": "egypt", "url": "https://www.shorouknews.com/egypt/rss" },
+
+    { "name": "BBC عربي", "category": "arab", "url": "https://feeds.bbci.co.uk/arabic/rss.xml" },
+    { "name": "الجزيرة", "category": "arab", "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9" },
+    { "name": "فرانس 24", "category": "arab", "url": "https://www.france24.com/ar/rss" },
+    { "name": "DW عربية", "category": "arab", "url": "https://rss.dw.com/xml/rss-ar-all" },
+    { "name": "سكاي نيوز عربية", "category": "arab", "url": "https://www.skynewsarabia.com/web/rss" },
+    { "name": "مصراوي - عربي وعالمي", "category": "arab", "url": "https://www.masrawy.com/rss/feed/202/%D8%B9%D8%B1%D8%A8-%D9%88%D8%B9%D8%A7%D9%84%D9%85" },
+
+    { "name": "الشروق - اقتصاد", "category": "economy", "url": "https://www.shorouknews.com/Economy/rss" }
+  ]
+}

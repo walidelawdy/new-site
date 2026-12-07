@@ -1,0 +1,17 @@
+{
+  "name": "arab-news-site",
+  "version": "1.0.0",
+  "description": "موقع أخبار مصرية وعربية يتحدث تلقائيا",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "rss-parser": "^3.13.0",
+    "sanitize-html": "^2.13.0"
+  }
+}

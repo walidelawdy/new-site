@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نبض الأخبار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <a href="/" class="logo">نبض الأخبار<small>مصر والعالم العربي</small></a>
+        <div class="spacer"></div>
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع الليلي">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="post"><div class="empty">جاري التحميل...</div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">الأخبار تُجمع تلقائيا من مصادرها الأصلية وتُنسب إليها. حقوق المحتوى محفوظة لأصحابها.</div>
+  </footer>
+
+  <script src="/common.js"></script>
+  <script>
+    (async () => {
+      const id = location.pathname.split("/").pop();
+      const box = document.getElementById("post");
+      try {
+        const res = await fetch("/api/articles/" + encodeURIComponent(id));
+        if (!res.ok) throw new Error();
+        const a = await res.json();
+        document.title = a.title + " | نبض الأخبار";
+        const body = a.content || `<p>${esc(a.summary)}</p>`;
+        box.innerHTML = `
+          <article class="post">
+            <div class="meta"><span class="tag">${esc(a.source)}</span><span>${new Date(a.date).toLocaleString("ar-EG")}</span></div>
+            <h1>${esc(a.title)}</h1>
+            ${a.image ? `<img class="cover" src="${esc(a.image)}" alt="" onerror="this.remove()">` : ""}
+            <div class="post-body">${body}</div>
+            <div class="source-box">المصدر: ${esc(a.source)} — <a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer nofollow">اقرأ الخبر كاملا على الموقع الأصلي</a></div>
+            <a class="back" href="/">← العودة للرئيسية</a>
+          </article>`;
+      } catch {
+        box.innerHTML = `<div class="empty">الخبر مش موجود أو اتحذف. <a class="back" href="/">الرئيسية</a></div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
