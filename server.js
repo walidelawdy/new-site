@@ -98,7 +98,7 @@ function normalize(item, feed) {
     summary: text.length > 280 ? text.slice(0, 277) + '...' : text,
     // المحتوى الكامل يظهر فقط لو الـ feed نفسه بيوفره
     content: text.length > 300 ? content : '',
-    image: pickImage(item, rawHtml),
+    image: (pickImage(item, rawHtml) || '').replace(/^http:\/\//i, 'https://').replace(/&amp;/g, '&') || null,
     source: feed.name,
     category: feed.category,
     tag,
