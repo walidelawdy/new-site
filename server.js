@@ -170,8 +170,15 @@ app.get('/api/articles/:id', (req, res) => {
 // فحص الصحة: بيستخدمه أي خدمة مراقبة (UptimeRobot مثلا) عشان الموقع ما ينامش
 app.get('/health', (_req, res) => res.json({ ok: true, articles: articles.size, time: Date.now() }));
 
-app.get('/article/:id', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'article.html')));
-app.use(express.static(path.join(__dirname, 'public')));
+// ملفات الواجهة: بتشتغل سواء كانت جوه مجلد public أو جنب server.js مباشرة
+// (بنقدّم قايمة ملفات محددة بس عشان server.js و feeds.json ما يتعرضوش للزوار)
+const PUB_DIR = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public') : __dirname;
+const PUBLIC_FILES = ['index.html', 'article.html', 'app.js', 'common.js', 'style.css'];
+app.get('/', (_req, res) => res.sendFile(path.join(PUB_DIR, 'index.html')));
+app.get('/article/:id', (_req, res) => res.sendFile(path.join(PUB_DIR, 'article.html')));
+app.get('/:file', (req, res, next) =>
+  PUBLIC_FILES.includes(req.params.file) ? res.sendFile(path.join(PUB_DIR, req.params.file)) : next()
+);
 
 app.listen(PORT, () => {
   console.log(`الموقع شغال على http://localhost:${PORT}`);
