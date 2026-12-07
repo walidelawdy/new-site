@@ -139,6 +139,72 @@ async function refresh() {
   });
   save();
   refreshing = false;
+  enrichImages().catch((e) => console.warn('enrichImages:', e.message));
+}
+
+// ---------- جلب الصور الناقصة من صفحة الخبر (og:image) ----------
+const META_IMG_RES = [
+  /<meta[^>]+(?:property|name)=["'](?:og:image|og:image:url|twitter:image)["'][^>]*content=["']([^"']+)["']/i,
+  /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|og:image:url|twitter:image)["']/i,
+];
+
+async function fetchOgImage(link) {
+  const res = await fetch(link, {
+    redirect: 'follow',
+    signal: AbortSignal.timeout(8000),
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+      Accept: 'text/html',
+    },
+  });
+  if (!res.ok) return null;
+  const html = (await res.text()).slice(0, 300000);
+  for (const re of META_IMG_RES) {
+    const m = re.exec(html);
+    if (m) {
+      try {
+        const u = new URL(m[1].replace(/&amp;/g, '&'), link);
+        if (u.protocol === 'http:' || u.protocol === 'https:') {
+          u.protocol = 'https:';
+          return u.href;
+        }
+      } catch {}
+    }
+  }
+  return null;
+}
+
+let enriching = false;
+async function enrichImages() {
+  if (enriching) return;
+  enriching = true;
+  try {
+    const todo = [...articles.values()]
+      .filter((a) => !a.image && !a.imgTried)
+      .sort((a, b) => b.date - a.date)
+      .slice(0, 60); // الأحدث أولا، وعلى دفعات عشان ما نضغطش على المصادر
+    let found = 0;
+    let i = 0;
+    const worker = async () => {
+      while (i < todo.length) {
+        const a = todo[i++];
+        a.imgTried = true;
+        try {
+          const img = await fetchOgImage(a.link);
+          if (img) { a.image = img; found++; }
+        } catch {}
+      }
+    };
+    await Promise.all(Array.from({ length: 5 }, worker));
+    if (todo.length) {
+      save();
+      console.log(`🖼 صور: ${found}/${todo.length}`);
+    }
+    // لو لسه فيه أخبار من غير صور، كمّل الدفعة الجاية بعد دقيقة
+    if ([...articles.values()].some((a) => !a.image && !a.imgTried)) setTimeout(() => enrichImages().catch(() => {}), 60 * 1000);
+  } finally {
+    enriching = false;
+  }
 }
 
 // ---------- API ----------
