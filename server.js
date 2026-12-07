@@ -86,20 +86,27 @@ function normalize(item, feed) {
   const link = item.link;
   if (!link || !item.title) return null;
   const rawHtml = item.encoded || item['content:encoded'] || item.content || item.summary || '';
-  const text = toText(rawHtml);
-  const hay = toText(item.title) + ' ' + text;
+  // أخبار جوجل: الوصف مجرد تكرار للعنوان، واسم المصدر آخر العنوان بعد " - "
+  const text = feed.googleNews ? '' : toText(rawHtml);
+  let titleText = toText(item.title);
+  let sourceName = feed.name;
+  if (feed.googleNews) {
+    const m = /^(.*\S)\s+-\s+([^-]+)$/.exec(titleText);
+    if (m) { titleText = m[1]; sourceName = m[2].trim(); }
+  }
+  const hay = titleText + ' ' + text;
   if (feed.footballOnly && !FOOTBALL_RE.test(hay)) return null;
   const tag = feed.category === 'football' ? (EGY_RE.test(hay) ? 'egypt' : 'world') : undefined;
   const date = Date.parse(item.isoDate || item.pubDate || '') || Date.now();
   const content = cleanHtml(rawHtml);
   return {
     id: crypto.createHash('sha1').update(link).digest('hex').slice(0, 16),
-    title: toText(item.title),
+    title: titleText,
     summary: text.length > 280 ? text.slice(0, 277) + '...' : text,
     // المحتوى الكامل يظهر فقط لو الـ feed نفسه بيوفره
     content: text.length > 300 ? content : '',
     image: (pickImage(item, rawHtml) || '').replace(/^http:\/\//i, 'https://').replace(/&amp;/g, '&') || null,
-    source: feed.name,
+    source: sourceName,
     category: feed.category,
     tag,
     link,
@@ -180,7 +187,7 @@ async function enrichImages() {
   enriching = true;
   try {
     const todo = [...articles.values()]
-      .filter((a) => !a.image && !a.imgTried)
+      .filter((a) => !a.image && !a.imgTried && !a.link.includes('news.google.com'))
       .sort((a, b) => b.date - a.date)
       .slice(0, 60); // الأحدث أولا، وعلى دفعات عشان ما نضغطش على المصادر
     let found = 0;
@@ -201,7 +208,7 @@ async function enrichImages() {
       console.log(`🖼 صور: ${found}/${todo.length}`);
     }
     // لو لسه فيه أخبار من غير صور، كمّل الدفعة الجاية بعد دقيقة
-    if ([...articles.values()].some((a) => !a.image && !a.imgTried)) setTimeout(() => enrichImages().catch(() => {}), 60 * 1000);
+    if ([...articles.values()].some((a) => !a.image && !a.imgTried && !a.link.includes('news.google.com'))) setTimeout(() => enrichImages().catch(() => {}), 60 * 1000);
   } finally {
     enriching = false;
   }
